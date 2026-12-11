@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>Delete all elements?</h2>
+<mat-dialog-content>
+  <p>Are you sure you want to delete all elements?</p>
+
+  <div class="formContainer">
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput placeholder="First Name" [formField]="clientForm.name" />
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button matButton="outlined" (click)="close()">
+    <mat-icon>Close</mat-icon>
+    Close
+  </button>
+
+  <button matButton="outlined" [disabled]="clientForm().invalid()" (click)="save()">
+    <mat-icon>Add</mat-icon>
+    Save
+  </button>
+</mat-dialog-actions>

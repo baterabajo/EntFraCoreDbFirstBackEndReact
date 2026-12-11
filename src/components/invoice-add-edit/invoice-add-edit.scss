@@ -1,0 +1,153 @@
+* {
+  box-sizing: border-box;
+}
+
+.invoice-grid {
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  grid-auto-rows: minmax(65px, auto);
+}
+
+/* Marco de los controles */
+.invoice-grid > div {
+  border: 1px solid rgb(233, 171, 88);
+  border-radius: 5px;
+  padding: 8px;
+}
+
+/* Posiciones: mantenemos tu diseño */
+.fieldDate {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.fieldClients {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.fieldProducts {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.fieldPrice {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.fieldButtonProduct {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.fieldTableTotal {
+  grid-column: span 2;
+  grid-row: 4;
+}
+
+.fieldTotal {
+  grid-column: span 2;
+  grid-row: 5;
+}
+
+.fieldButtonSave {
+  grid-column: span 2;
+  grid-row: 6;
+}
+
+/* Títulos */
+.invoice-grid h2 {
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.invoice-grid h3 {
+  font-size: 16px;
+  margin: 4px 0;
+}
+
+.invoice-grid h4,
+.invoice-grid h5 {
+  font-size: 13px;
+  margin: 0 0 5px;
+}
+
+/* Campos Angular Material */
+.invoice-grid mat-form-field {
+  width: 100%;
+  font-size: 12px;
+}
+
+/* Reducir separación vertical de Material */
+.invoice-grid .mat-mdc-form-field {
+  --mat-form-field-container-height: 42px;
+  --mat-form-field-container-vertical-padding: 8px;
+}
+
+/* Botones */
+.invoice-grid button {
+  font-size: 12px;
+  min-height: 32px;
+  padding: 4px 10px;
+}
+
+/* Tabla */
+.fieldTableTotal {
+  min-height: 0;
+}
+
+.table-container {
+  max-height: 180px;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+.invoice-grid table {
+  width: 100%;
+}
+
+.invoice-grid th,
+.invoice-grid td {
+  font-size: 12px;
+  padding: 5px 8px;
+}
+
+/* Iconos */
+.invoice-grid mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+/* Total */
+.total-container {
+  text-align: right;
+}
+
+/* Acciones */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .invoice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .invoice-grid > div {
+    grid-column: 1;
+  }
+}
+
+.fieldButtonSave {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  z-index: 2;
+}

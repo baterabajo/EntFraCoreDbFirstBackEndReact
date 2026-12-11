@@ -1,0 +1,100 @@
+<div class="container">
+  <div class="container-header">
+    <h2>Invoices List</h2>
+    <button matButton="outlined" (click)="openCreateModal()">
+      <mat-icon>add</mat-icon>
+      New Invoice
+    </button>
+  </div>
+  <div class="container-body">
+    <mat-form-field appearance="outline" style="width: 200px; margin-bottom: 10px">
+      <mat-label>Filter</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Ex. Mia" #input />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
+
+  <div class="mat-shadow-2 table-container">
+    <table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows>
+      <!-- ID -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+        <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+      </ng-container>
+
+      <!-- Fecha -->
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha</th>
+        <td mat-cell *matCellDef="let row">{{ row.date }}</td>
+      </ng-container>
+
+      <!-- Cliente -->
+      <ng-container matColumnDef="nameClient">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Cliente</th>
+        <td mat-cell *matCellDef="let row">{{ row.nameClient }}</td>
+      </ng-container>
+
+      <!-- Total -->
+      <ng-container matColumnDef="total">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Total</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.total | currency }}
+        </td>
+      </ng-container>
+
+      <!-- Actions -->
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let row">
+          <button mat-icon-button (click)="openEditModal(row.id)">
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <button mat-icon-button (click)="deleteInvoice(row.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- Tabla B: Detalles de productos -->
+      <ng-container matColumnDef="expandedDetail">
+        <td mat-cell *matCellDef="let row" [attr.colspan]="displayedColumns.length">
+          <div class="invoice-detail">
+            <table class="table table-bordered table-sm products-table">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Cantidad</th>
+                  <th>Precio</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                @for (product of row.products; track $index) {
+                  <tr>
+                    <td>{{ product.nameProduct }}</td>
+                    <td>{{ product.quantity }}</td>
+                    <td>{{ product.price | currency }}</td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="3">No hay productos</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Header de tabla A -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+      <!-- Body de tabla A -->
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      <!-- Body de tabla B -->
+      <tr mat-row *matRowDef="let row; columns: ['expandedDetail']"></tr>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,85 @@
+/* Contenedor */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Tabla principal */
+.mat-mdc-table {
+  width: 100%;
+  font-size: 12px;
+}
+
+/* Encabezados */
+.mat-mdc-header-cell {
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Celdas */
+.mat-mdc-cell {
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+/* Tabla interna */
+.products-table {
+  width: 100%;
+  margin: 0;
+  font-size: 11px;
+}
+
+/* Encabezados y celdas de productos */
+.products-table th,
+.products-table td {
+  padding: 3px 6px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* Botones */
+.mat-mdc-icon-button {
+  width: 30px;
+  height: 30px;
+  padding: 3px;
+}
+
+.container-header h1 {
+  margin: 0;
+}
+
+.container-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+}
+
+container-body {
+  margin: 2;
+  padding: 15px;
+  display: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+mat-paginator {
+  margin-top: 20px;
+  border-top: 1px solid #080808;
+}
+
+.container-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+}
+
+.container-header h1 {
+  margin: 0;
+}
