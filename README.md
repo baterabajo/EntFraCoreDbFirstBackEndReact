@@ -241,6 +241,351 @@ export interface LoginResponse {
 }
 ```
 
+# React + TypeScript + Vite
+
+## 1. Crear el proyecto React
+
+Desde PowerShell ejecutamos:
+
+```bash
+npm create vite@latest ReactInvoce -- --template react-ts
+```
+
+Este comando utiliza `npm` para descargar y ejecutar `create-vite`, la herramienta que permite crear proyectos con Vite.
+
+Seleccionamos la plantilla React + TypeScript.
+
+### ¿Por qué ESLint?
+
+ESLint es una herramienta muy utilizada en proyectos React + TypeScript para detectar errores, advertir sobre posibles problemas y mantener buenas prácticas de código.
+
+## 2. Ejecutar el proyecto
+
+Ingresamos a la carpeta:
+
+```powershell
+cd E:\React\ReactInvoce
+```
+
+Instalamos las dependencias:
+
+```bash
+npm install
+```
+
+Instalamos React Router:
+
+```bash
+npm install react-router-dom
+```
+
+React Router permite manejar la navegación entre diferentes componentes y páginas, por ejemplo:
+
+- `/login`
+- `/clients`
+- `/products`
+- `/invoices`
+
+Ejecutamos el proyecto:
+
+```bash
+npm run dev
+```
+
+Vite mostrará una dirección similar a esta:
+
+```text
+VITE v8.4.2 ready in 969 ms
+
+Local: http://localhost:5173/
+Network: use --host to expose
+```
+
+Abrimos el navegador en:
+
+http://localhost:5173/
+
+## 3. Estructura inicial del proyecto
+
+```text
+ReactInvoce
+│
+├── public
+├── src
+│   ├── assets
+│   ├── App.tsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.tsx
+│
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+### Organización que utilizaremos
+
+Dentro de `src` organizaremos nuestro código:
+
+```text
+src
+│
+├── interfaces
+├── services
+├── components
+├── pages
+├── routes
+└── auth
+```
+
+Esta estructura permite separar las responsabilidades de la aplicación.
+
+| Carpeta    | Responsabilidad                     |
+| ---------- | ----------------------------------- |
+| interfaces | Interfaces TypeScript y DTOs        |
+| services   | Comunicación con el backend         |
+| components | Componentes reutilizables           |
+| pages      | Páginas principales                 |
+| routes     | Configuración de navegación         |
+| auth       | Autenticación y protección de rutas |
+
+## 4. Equivalencias Angular → React
+
+| Angular                 | React                     |
+| ----------------------- | ------------------------- |
+| `OnInit`                | `useEffect`               |
+| `signal()`              | `useState()`              |
+| `MatTableDataSource`    | Tabla React               |
+| `MatPaginator`          | Paginación con estado     |
+| `MatDialog`             | Modal React               |
+| `inject(ClientService)` | Importar servicio         |
+| `subscribe()`           | `async/await` o `.then()` |
+
+## 5. Equivalencia de los servicios
+
+En Angular utilizamos:
+
+- `HttpClient`
+- `Observable`
+- `subscribe()`
+
+En React utilizaremos:
+
+- `fetch()`
+- `Promise`
+- `async/await`
+
+La finalidad es la misma: comunicarnos con el backend ASP.NET Core Web API.
+
+La diferencia está en la forma de realizar y gestionar las peticiones HTTP.
+
+## 6. Configurar la dirección del backend
+
+Ya tenemos la dirección de nuestro backend ASP.NET Core:
+
+```text
+https://localhost:44359/api
+```
+
+Vamos a configurar React con Vite.
+
+### Paso 1. Crear el archivo `.env.development`
+
+En la raíz del proyecto `ReactInvoce`, al mismo nivel que `package.json`, creamos:
+
+```text
+.env.development
+```
+
+Escribimos:
+
+```env
+VITE_API_URL=https://localhost:44359/api
+```
+
+Esta variable permite utilizar la dirección del backend desde nuestros servicios.
+
+Ejemplo de uso:
+
+```typescript
+const endpoint = `${import.meta.env.VITE_API_URL}/Client`;
+```
+
+**Importante:** después de modificar un archivo `.env`, debemos reiniciar el servidor de Vite para que cargue los cambios.
+
+## 7. React useState()
+
+`useState` es un Hook de React.
+
+Un Hook es una función especial que permite utilizar características de React dentro de componentes funcionales.
+
+### Comparación directa
+
+| Operación  | Angular Signal         | React useState     |
+| ---------- | ---------------------- | ------------------ |
+| Crear      | `signal([])`           | `useState([])`     |
+| Consultar  | `clientList()`         | `clients`          |
+| Actualizar | `clientList.set(data)` | `setClients(data)` |
+
+Ejemplo React:
+
+```typescript
+const [clients, setClients] = useState<GetClientResponse[]>([]);
+```
+
+- `clients`: contiene el estado actual.
+- `setClients`: permite actualizar el estado.
+- `useState`: Hook que administra el estado del componente.
+
+## 8. React useEffect()
+
+`useEffect` es un Hook de React que permite ejecutar efectos secundarios, por ejemplo, consultar información del backend cuando se monta un componente.
+
+Ejemplo:
+
+```typescript
+useEffect(() => {
+  loadClients();
+}, []);
+```
+
+Entendamos cada parte:
+
+- `useEffect`: Hook de React.
+- `() => {}`: función que contiene el código que queremos ejecutar.
+- `loadClients()`: método que consulta los clientes.
+- `[]`: indica que el efecto se ejecuta al montar el componente, en condiciones normales, una vez.
+
+En modo desarrollo, React Strict Mode puede ejecutar un ciclo adicional de efectos para ayudar a detectar problemas.
+
+### Comparación Angular y React
+
+| Angular                      | React                  |
+| ---------------------------- | ---------------------- |
+| `ngOnInit()`                 | `useEffect()`          |
+| `this.loadClients()`         | `loadClients()`        |
+| Ciclo de vida del componente | Efectos del componente |
+
+La diferencia es que Angular utiliza Observable y `subscribe()`, mientras que nuestro servicio React utiliza Promise y `async/await`.
+
+## 9. Entender la consulta de clientes
+
+### Equivalencias
+
+| Angular                 | React                             |
+| ----------------------- | --------------------------------- |
+| `private loadClients()` | `const loadClients = async () =>` |
+| `subscribe()`           | `await`                           |
+| `next: (data)`          | `const data =`                    |
+| `clientList.set(data)`  | `setClients(data)`                |
+| `error:`                | `catch (error)`                   |
+
+Ejemplo simplificado en React:
+
+```typescript
+const loadClients = async () => {
+  try {
+    const data = await clientService.getClients();
+    setClients(data);
+  } catch (error) {
+    console.error("Error al consultar clientes:", error);
+  }
+};
+```
+
+## 10. Mostrar la lista de clientes
+
+En Angular utilizamos `*ngFor`.
+
+En React utilizamos `.map()`.
+
+| Angular             | React           |
+| ------------------- | --------------- |
+| `*ngFor`            | `.map()`        |
+| `clientList()`      | `clients`       |
+| `{{ client.name }}` | `{client.name}` |
+
+Ejemplo React:
+
+```tsx
+<tbody>
+  {clients.map((client) => (
+    <tr key={client.id}>
+      <td>{client.id}</td>
+      <td>{client.name}</td>
+    </tr>
+  ))}
+</tbody>
+```
+
+La propiedad `key` permite a React identificar cada elemento de la lista.
+
+## 11. Filtrar clientes
+
+En Angular utilizamos:
+
+```typescript
+dataSource.filter;
+```
+
+En React utilizaremos:
+
+```typescript
+clients.filter();
+```
+
+### Equivalencias
+
+| Angular              | React              |
+| -------------------- | ------------------ |
+| `dataSource.filter`  | `clients.filter()` |
+| `(input)`            | `onChange`         |
+| `event.target.value` | `e.target.value`   |
+
+Ejemplo React:
+
+```typescript
+const filteredClients = clients.filter((client) =>
+  client.name.toLowerCase().includes(filter.toLowerCase()),
+);
+```
+
+El resultado contiene únicamente los clientes cuyo nombre coincide con el texto de búsqueda.
+
+## 12. Inicializar Git y preparar el repositorio
+
+Desde PowerShell ingresamos a la carpeta del proyecto:
+
+```powershell
+cd E:\React\ReactInvoce
+```
+
+Inicializamos Git:
+
+```bash
+git init
+```
+
+Establecemos la rama principal:
+
+```bash
+git branch -M main
+```
+
+Agregamos los archivos:
+
+```bash
+git add .
+```
+
+Comprobamos el estado:
+
+```bash
+git status
+```
+
+Con estos comandos dejamos preparado el proyecto para realizar el primer commit y posteriormente conectarlo con GitHub.
+
 ---
 
 ## 7. Crear servicios para consumir la API
