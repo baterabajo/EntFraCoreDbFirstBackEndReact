@@ -3,8 +3,7 @@ import type { GetClientResponse } from '../../interfaces/client';
 import './ClientList.css';
 
 interface ClientListViewProps {
-  filter: string;
-  setFilter: (value: string) => void;
+  filter: string; setFilter: (value: string) => void;
 
   showModal: boolean;
   setShowModal: (value: boolean) => void;
@@ -76,7 +75,6 @@ const ClientListView = ({
             />
 
             <div className="actions">
-
               <button
                 onClick={editingId === null
                   ? createClient
@@ -88,7 +86,6 @@ const ClientListView = ({
               <button onClick={() => setShowModal(false)}>
                 Cancel
               </button>
-
             </div>
 
           </div>
@@ -97,20 +94,15 @@ const ClientListView = ({
 
       )}
 
-
       {/* Filtro */}
-
       <div className="filter-container">
-
         <input
           type="text"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           placeholder="Search client..."
         />
-
       </div>
-
 
       {/* Tabla */}
 
@@ -119,7 +111,6 @@ const ClientListView = ({
         <div className="table-container">
 
           <table className="client-table">
-
             <thead>
               <tr>
                 <th>Id</th>
@@ -127,17 +118,13 @@ const ClientListView = ({
                 <th>Actions</th>
               </tr>
             </thead>
-
             <tbody>
 
               {filteredClients.map((client) => (
 
                 <tr key={client.id}>
-
                   <td>{client.id}</td>
-
                   <td>{client.name}</td>
-
                   <td className="actions">
 
                     <button onClick={() => openEditModal(client.id)}>
@@ -149,13 +136,10 @@ const ClientListView = ({
                     </button>
 
                   </td>
-
                 </tr>
-
               ))}
 
             </tbody>
-
           </table>
 
         </div>

@@ -7,11 +7,18 @@ import type {
 // Dirección base de la API
 const endpoint = `${import.meta.env.VITE_API_URL}/Client`;
 
+// Headers de autenticación JWT  guardar los webtoken
+const getHeaders = () => ({
+  "Content-Type": "application/json",
+  Authorization: `Bearer ${sessionStorage.getItem("token")}`,
+});
+
 export const clientService = {
   // Listar clientes
   async getClients(): Promise<GetClientResponse[]> {
-    const response = await fetch(`${endpoint}/GetTbClientAll`);
-
+    const response = await fetch(`${endpoint}/GetTbClientAll`, {
+      headers: getHeaders(),
+    });
     if (!response.ok) {
       throw new Error("Error fetching clients");
     }
@@ -21,7 +28,9 @@ export const clientService = {
 
   // Obtener cliente por ID
   async getById(id: number): Promise<GetClientResponse> {
-    const response = await fetch(`${endpoint}/GetTbClient/${id}`);
+    const response = await fetch(`${endpoint}/GetTbClient/${id}`, {
+      headers: getHeaders(),
+    });
 
     if (!response.ok) {
       throw new Error("Error fetching client");
@@ -34,9 +43,7 @@ export const clientService = {
   async createClient(req: CreateClientRequest): Promise<void> {
     const response = await fetch(`${endpoint}/create`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: getHeaders(),
       body: JSON.stringify(req),
     });
 
@@ -49,9 +56,7 @@ export const clientService = {
   async updateClient(req: UpdateClientRequest): Promise<void> {
     const response = await fetch(`${endpoint}/update/${req.id}`, {
       method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: getHeaders(),
       body: JSON.stringify(req),
     });
 
@@ -64,6 +69,7 @@ export const clientService = {
   async deleteClient(id: number): Promise<void> {
     const response = await fetch(`${endpoint}/DeleteTbClient/${id}`, {
       method: "DELETE",
+      headers: getHeaders(),
     });
 
     if (!response.ok) {

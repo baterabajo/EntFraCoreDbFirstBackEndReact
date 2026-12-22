@@ -1161,3 +1161,170 @@ De esta manera, se separan las responsabilidades del frontend y backend, manteni
 - Entity Framework Core Database First.
 - JWT.
 - BCrypt.
+
+## 🐳 Docker – ReactInvoce
+
+Esta sección explica cómo construir, ejecutar, detener y actualizar el contenedor Docker de la aplicación React.
+
+### 1. Requisitos previos
+
+- Docker Desktop instalado y funcionando.
+- Proyecto React ubicado en `E:\React\ReactInvoce`.
+- Backend .NET ejecutándose.
+
+### 2. Archivos de configuración
+
+**Dockerfile**
+
+```dockerfile
+FROM node:22-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 5173
+
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+```
+
+**.dockerignore**
+
+```text
+node_modules
+dist
+.git
+.env
+```
+
+**.env.development**
+
+```env
+VITE_API_URL=https://localhost:44359/api
+```
+
+> Importante: `.env.development` debe incluirse en la imagen para que Vite pueda utilizar la dirección del backend.
+
+### 3. Construir la imagen
+
+Desde la terminal de VS Code, ubicada en la raíz del proyecto:
+
+```powershell
+docker build -t react-invoce .
+```
+
+Este comando construye la imagen llamada `react-invoce`.
+
+### 4. Crear e iniciar el contenedor
+
+```powershell
+docker run -d --name react-invoce-container -p 5173:5173 react-invoce
+```
+
+La aplicación estará disponible en:
+
+- Aplicación: http://localhost:5173
+- Login: http://localhost:5173/login
+
+### 5. Comprobar el contenedor
+
+Ver todos los contenedores activos:
+
+```powershell
+docker ps
+```
+
+Ver también los contenedores detenidos:
+
+```powershell
+docker ps -a
+```
+
+Consultar los registros del contenedor:
+
+```powershell
+docker logs react-invoce-container
+```
+
+### 6. Detener el contenedor
+
+```powershell
+docker stop react-invoce-container
+```
+
+### 7. Actualizar la aplicación después de realizar cambios
+
+Cuando se modifique el código React, es necesario reconstruir la imagen y reemplazar el contenedor.
+
+Ejecutar los siguientes comandos en orden:
+
+**Paso 1. Detener el contenedor anterior**
+
+```powershell
+docker stop react-invoce-container
+```
+
+**Paso 2. Eliminar el contenedor anterior**
+
+```powershell
+docker rm react-invoce-container
+```
+
+**Paso 3. Construir nuevamente la imagen**
+
+```powershell
+docker build -t react-invoce .
+```
+
+**Paso 4. Crear el nuevo contenedor**
+
+```powershell
+docker run -d --name react-invoce-container -p 5173:5173 react-invoce
+```
+
+**Paso 5. Comprobar la aplicación**
+
+Abrir en el navegador:
+
+http://localhost:5173
+
+### 8. Configuración CORS del backend .NET
+
+El backend debe permitir los orígenes desde los cuales se ejecuta React y Angular.
+
+Ejemplo:
+
+```csharp
+.WithOrigins(
+    "http://localhost:4200", // Angular
+    "http://localhost:5173", // React Docker
+    "http://localhost:5174"  // React local
+)
+.AllowAnyHeader()
+.AllowAnyMethod();
+```
+
+### 9. Comandos útiles
+
+| Comando               | Descripción                     |
+| --------------------- | ------------------------------- |
+| `docker images`       | Ver imágenes disponibles        |
+| `docker ps`           | Ver contenedores activos        |
+| `docker ps -a`        | Ver todos los contenedores      |
+| `docker stop nombre`  | Detener un contenedor           |
+| `docker start nombre` | Iniciar un contenedor existente |
+| `docker rm nombre`    | Eliminar un contenedor detenido |
+| `docker logs nombre`  | Consultar registros             |
+
+---
+
+**Estado actual del proyecto**
+
+- Imagen: `react-invoce`
+- Contenedor: `react-invoce-container`
+- Puerto: `5173`
+- Backend: ASP.NET Core Web API .NET

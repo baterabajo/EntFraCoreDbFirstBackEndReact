@@ -1,22 +1,17 @@
 
 import { useEffect, useState } from 'react';
-
 import type { GetClientResponse } from '../../interfaces/client';
 import { clientService } from '../../services/clientService';
-
 import ClientListView from './ClientListView';
-
 
 const ClientList = () => {
 
     // Estados
-
     const [clients, setClients] = useState<GetClientResponse[]>([]);
     const [filter, setFilter] = useState('');
     const [showModal, setShowModal] = useState(false);
     const [clientName, setClientName] = useState('');
     const [editingId, setEditingId] = useState<number | null>(null);
-
 
     // Consultar clientes
 
@@ -30,29 +25,23 @@ const ClientList = () => {
         }
     };
 
-
     // Carga inicial
 
     useEffect(() => {
         loadClients();
     }, []);
 
-
     // Buscar clientes
-
     const filteredClients = clients.filter((client) =>
         client.name.toLowerCase().includes(filter.toLowerCase())
     );
 
-
     // Abrir modal de creación
-
     const openCreateModal = () => {
         setEditingId(null);
         setClientName('');
         setShowModal(true);
     };
-
 
     // Crear cliente
 
@@ -93,7 +82,6 @@ const ClientList = () => {
         }
     };
 
-
     // Modificar cliente
 
     const updateClient = async () => {
@@ -119,9 +107,7 @@ const ClientList = () => {
         }
     };
 
-
     // Eliminar cliente
-
     const deleteClient = async (id: number) => {
         if (!window.confirm('¿Deseas eliminar este cliente?')) {
             return;
@@ -136,9 +122,7 @@ const ClientList = () => {
         }
     };
 
-
     // Diseño
-
     return (
         <ClientListView
             filter={filter}

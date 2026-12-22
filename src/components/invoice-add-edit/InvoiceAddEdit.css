@@ -18,7 +18,7 @@
   padding: 8px;
 }
 
-/* Posiciones: mantenemos tu diseño */
+/* Posiciones */
 .fieldDate {
   grid-column: 1;
   grid-row: 1;
@@ -76,16 +76,22 @@
   margin: 0 0 5px;
 }
 
-/* Campos Angular Material */
-.invoice-grid mat-form-field {
-  width: 100%;
+/* Etiquetas */
+.invoice-grid label {
+  display: block;
   font-size: 12px;
+  margin-bottom: 4px;
 }
 
-/* Reducir separación vertical de Material */
-.invoice-grid .mat-mdc-form-field {
-  --mat-form-field-container-height: 42px;
-  --mat-form-field-container-vertical-padding: 8px;
+/* Controles HTML */
+.invoice-grid input,
+.invoice-grid select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px;
+  font-size: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
 
 /* Botones */
@@ -93,6 +99,7 @@
   font-size: 12px;
   min-height: 32px;
   padding: 4px 10px;
+  cursor: pointer;
 }
 
 /* Tabla */
@@ -108,19 +115,14 @@
 
 .invoice-grid table {
   width: 100%;
+  border-collapse: collapse;
 }
 
 .invoice-grid th,
 .invoice-grid td {
   font-size: 12px;
   padding: 5px 8px;
-}
-
-/* Iconos */
-.invoice-grid mat-icon {
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
+  text-align: left;
 }
 
 /* Total */
@@ -135,6 +137,7 @@
   gap: 8px;
 }
 
+/* Diseño adaptable */
 @media (max-width: 600px) {
   .invoice-grid {
     grid-template-columns: 1fr;
@@ -142,9 +145,11 @@
 
   .invoice-grid > div {
     grid-column: 1;
+    grid-row: auto;
   }
 }
 
+/* Botones inferiores */
 .fieldButtonSave {
   position: sticky;
   bottom: 0;

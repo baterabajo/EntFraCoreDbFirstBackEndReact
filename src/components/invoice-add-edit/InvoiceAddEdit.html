@@ -1,0 +1,105 @@
+<div className="modal-overlay">
+  <div className="modal-content">
+    <div className="invoice-grid">
+      {/* DATE */}
+      <div className="fieldDate">
+        <h2>{editingId === null ? 'Create Invoice' : 'Edit Invoice'}</h2>
+
+        <label>Date</label>
+        <input type="date" readonly />
+      </div>
+
+      {/* CLIENT */}
+      <div className="fieldClients">
+        <h4>Clients</h4>
+
+        <div className="col-md-6">
+          <label>Client</label>
+
+          <select>
+            <option value="0">Select Client</option>
+          </select>
+        </div>
+      </div>
+
+      {/* PRODUCT SELECTION */}
+      <div className="fieldProducts">
+        <h4>Products</h4>
+
+        <div className="col-md-4 mb-3">
+          <label>Product</label>
+
+          <select>
+            <option value="0">Select Product</option>
+          </select>
+        </div>
+      </div>
+
+      {/* PRODUCT PRICE */}
+      <div className="fieldPrice">
+        <h4>Price</h4>
+
+        <div className="col-md-3 mb-3">
+          <label>Price</label>
+          <input type="number" readonly />
+        </div>
+
+        <h5>Quantity</h5>
+
+        <input type="number" min="1" />
+      </div>
+
+      {/* ADD PRODUCT */}
+      <div className="fieldButtonProduct">
+        <div className="col-md-3 mb-3">
+          <button className="w-100" type="button">+ Add Product</button>
+        </div>
+      </div>
+
+      {/* PRODUCT TABLE */}
+      <div className="fieldTableTotal">
+        <div className="table-container">
+          <table className="invoice-table">
+            <thead>
+              <tr>
+                <th>ID / Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>
+                  <button type="button">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* TOTAL */}
+      <div className="fieldTotal">
+        <div className="total-container">
+          <h3>TOTAL: $0.00</h3>
+        </div>
+      </div>
+
+      {/* BUTTONS */}
+      <div className="fieldButtonSave">
+        <div className="actions">
+          <button type="button" onClick="{closeModal}">Cancel</button>
+
+          <button type="button">Save Invoice</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

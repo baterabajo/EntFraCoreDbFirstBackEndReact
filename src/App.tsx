@@ -1,6 +1,12 @@
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+
 import ClientList from "./components/client-list/ClientList";
+import ProductList from './components/product-list/ProductList';
+import MyToolBar from './components/my-tool-bar/my-tool-bar';
+import InvoiceList from './components/invoice-list/InvoiceList';
+import Login from './components/login/Login';
+import ProtectedRoute from './components/protected-route/ProtectedRoute';
 
 function Home() {
   return (
@@ -11,32 +17,35 @@ function Home() {
   );
 }
 
-function Login() {
-  return <h1>Iniciar sesión</h1>;
-}
-
-function Clients() {
-  return <ClientList />;
-}
-
-function Products() {
-  return <h1>Gestión de productos</h1>;
-}
-
-function Invoices() {
-  return <h1>Gestión de facturas</h1>;
-}
-
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/clients" element={<Clients />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/invoices" element={<Invoices />} />
-        <Route path="*" element={<Navigate to="/" />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route element={<>
+            <MyToolBar />
+            <Home />
+          </>} path="/" />
+
+          <Route element={<>
+            <MyToolBar />
+            <ClientList />
+          </>} path="/clients" />
+
+          <Route element={<>
+            <MyToolBar />
+            <ProductList />
+          </>} path="/products" />
+
+          <Route element={<>
+            <MyToolBar />
+            <InvoiceList />
+          </>} path="/invoices" />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

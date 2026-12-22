@@ -1,0 +1,102 @@
+/* Página principal */
+.invoice-page {
+  width: 100%;
+  padding: 20px;
+  background: #f4f6f9;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Encabezado */
+.invoice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.invoice-header h2 {
+  margin: 0;
+  color: #263445;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.invoice-header p {
+  margin: 5px 0 0;
+  color: #7b8794;
+  font-size: 13px;
+}
+
+/* Botón nueva factura */
+.btn-new-invoice {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-new-invoice:hover {
+  background: #1d4ed8;
+}
+
+/* Buscador */
+.invoice-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
+
+.invoice-toolbar input {
+  width: 280px;
+  padding: 11px 13px;
+  border: 1px solid #dce2e9;
+  border-radius: 6px;
+  outline: none;
+  font-size: 13px;
+  background: white;
+}
+
+.invoice-toolbar input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+/* Tarjeta de la tabla */
+.invoice-card {
+  background: white;
+  border-radius: 9px;
+  padding: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+}
+
+/* Adaptación móvil */
+@media (max-width: 600px) {
+  .invoice-page {
+    padding: 10px;
+  }
+
+  .invoice-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .invoice-toolbar {
+    justify-content: stretch;
+  }
+
+  .invoice-toolbar input {
+    width: 100%;
+  }
+
+  .btn-new-invoice {
+    width: 100%;
+  }
+}
